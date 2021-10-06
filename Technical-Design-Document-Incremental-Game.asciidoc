@@ -350,7 +350,7 @@ ____
 
 Class Diagram yang digunakan untuk Incremental Game ini adalah :
 
-[Class Diagram](https://photos.app.goo.gl/KNRfij1kYtyzZJPN8)
+https://photos.app.goo.gl/Ys4U9zsq66Eg8vN57[Class Diagram]
 
 [arabic, start=2]
 . {blank}
@@ -361,7 +361,7 @@ ____
 
 Activity Diagram unutk Incremental Game ini seperti berikut :
 
-[Activity Diagram](https://photos.app.goo.gl/poc6CfJxxm778WDk9)
+https://photos.app.goo.gl/wiu7QfxmhM1dtVoFA[Activity Diagram]
 
 [arabic, start=5]
 . {blank}
@@ -426,3 +426,4 @@ _Notes lain yang perlu dicatat dalam project yang ada._
 
 Dibuat dengan unity versi 2018.3.3f1 dan menggunakan firbase_unity_sdk
 versi 8.3.0
+Untuk melihat Class Diagram dan Activity Diagram bisa klik linknya
