@@ -1,7 +1,5 @@
 *Technical Design Document Incremental Game*
 
-image:media/image1.png[Shape,width=612]**[Incremental Game]**
-
 *Content version history*
 
 [cols=",,,",]
