@@ -1,0 +1,428 @@
+*Technical Design Document Incremental Game*
+
+image:media/image1.png[Shape,width=612]**[Incremental Game]**
+
+*Content version history*
+
+[cols=",,,",]
+|===
+|*Time* |*Ver* |*Author* |*Changes/improvement*
+|*10 – 09 - 2021* |V 0.0 |Arvand |Gold and Upgrade Resource
+|*02 – 10 - 2021* |V 1.1 |Arvand |Local Save and Cloud Save
+|*05 – 10 - 2021* |V 1.1 |Arvand |Initial Document
+|===
+
+*Table of Content*
+
+about:blank[[.underline]#Template Version history1#]
+
+about:blank[[.underline]#Content version history2#]
+
+about:blank[[.underline]#Table of Content3#]
+
+about:blank[[.underline]#1Introduction4#]
+
+about:blank[[.underline]#2Technical Overview4#]
+
+____
+about:blank[[.underline]#2.1Target System Requirements4#]
+
+about:blank[[.underline]#2.2Tools Used4#]
+
+about:blank[[.underline]#2.3Engines & Middleware5#]
+
+about:blank[[.underline]#2.4File Format5#]
+
+about:blank[[.underline]#2.5Technical Code5#]
+____
+
+about:blank[[.underline]#3Technical Feature5#]
+
+____
+about:blank[[.underline]#3.1Feature A5#]
+
+about:blank[[.underline]#3.2Feature B6#]
+____
+
+about:blank[[.underline]#4Technical Design6#]
+
+____
+about:blank[[.underline]#4.1System Architecture6#]
+
+about:blank[[.underline]#4.2Class Diagram7#]
+
+about:blank[[.underline]#4.3Database Diagram8#]
+____
+
+about:blank[[.underline]#5Administrative Data8#]
+
+____
+about:blank[[.underline]#5.1Server8#]
+
+about:blank[[.underline]#5.2Database8#]
+
+about:blank[[.underline]#5.3Other8#]
+____
+
+about:blank[[.underline]#6Reusable Codes8#]
+
+____
+about:blank[[.underline]#6.1FB Module8#]
+
+about:blank[[.underline]#6.2Blablabla Module9#]
+____
+
+about:blank[[.underline]#7Other Notes9#]
+
+￼
+
+[arabic]
+. *Introduction*
+
+Incremental Game adalah game yang mengharuskan kita untuk mengupgrade
+setiap resource yang ada untuk memajukan progress kita. Jadi player
+diharuskan mengumpulkan sejumlah gold untuk membeli resource -
+resourceyang ada. Cara untuk mengumpulkan goldnya yaitu dengan cara
+mengtap coin yang tersedia di tap area. Setiap kita mengtap coin gold
+player akan bertambah.
+
+[arabic]
+. {blank}
++
+____
+*_Purpose & Objective_*
+____
+
+Game ini ditargetkan kepada pemain yang sedang santai untuk mengisi
+waktu luang, yang dapat dimainkan kapan saja dan dimana saja. Game ini
+bisa dimainkan oleh semua kalangan dari anak anak hingga orang dewasa.
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Project Scope_*
+____
+
+Pada game ini akan di implementasikan fitur - fitur berikut :
+
+* Sistem Collect Gold and Auto Collect Gold
+* Unlock Achivement
+* Level Up
+* Resource
+* Load and Save
+
+[arabic, start=2]
+. *Technical Overview*
+[arabic]
+.. {blank}
++
+____
+*_Target System Requirements_*
+____
+
+*Platform/OS*: Android 4.1 API level 16
+
+*RAM*: 512 mb
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Tools Used_*
+____
+
+[cols=",,",]
+|===
+|*Users* |*Tool* |*Use*
+|*Prog* |Unity SDK |*firebase_unity_sdk_8.3.0*
+|*Prog* |Unity |*Ver 2018.3.3f1*
+|===
+
+[arabic, start=3]
+. {blank}
++
+____
+*_Engines & Middleware_*
+____
+
+Game ini Dibuat menggunakan Software unity 2D Engine. Dalam game ini
+hanya menggunakan object berupa button, canvas, dan fiture game UI yang
+terdapat pada Unity.
+
+[arabic, start=4]
+. {blank}
++
+____
+*_File Format_*
+____
+
+[cols=",,",]
+|===
+|*File ty* |*Extension* |*Description*
+|*Asset* |.png |Image used in game
+|*Code script* |.cs |Game Script
+|===
+
+[arabic, start=5]
+. {blank}
++
+____
+*_Technical Code_*
+____
+[arabic]
+.. {blank}
++
+____
+*Technical specification*
+____
+
+[cols=",",]
+|===
+|*Type* |*Description*
+|*Platform :* |Android Mobile
+|*Programming languange* |C#
+|===
+
+[arabic, start=3]
+. *Technical Feature*
+[arabic]
+.. {blank}
++
+____
+*_Fitur A – Penambahan Gold Pada Gameplay_*
+____
+
+_Penjelasan fitur dan problem yang dihadapi, dan solusinya_
+
+Pada Gameplay, object coin berguna untuk ui supaya player bisa melihat
+info dari gold yang bertambah setiap di tap ,Gold akan bertambah 1
+setiap 0.2 detik dan jika di tekan gold akan bertambah 2 ketika di
+mainkan
+
+[arabic]
+. {blank}
++
+____
+*Solution 1 – Membuat Object Game Manager dan Manambahkan ScriptGame
+Manager*
+____
+
+Membuat object Game Manager dan menambahkan script GameManager.cs.
+Menambahkan fungsi AutoCollectPercentage untuk membuat gold bertambah 1
+setiap 0.2 detik.
+
+[arabic, start=2]
+. {blank}
++
+____
+*Solution 2 – Membuat Game Object Tap Area dan Menambahkan Script Text
+Area*
+____
+
+Membuat object Tap Area supaya player bisa mengtap object coin dan
+menambah 2 gold. Memberi script TapArea.cs pada game object Tap Area
+yang berfungsi untuk membuat area yang bisa di tap oleh player.
+
+[arabic, start=3]
+. {blank}
++
+____
+*Selected Implementation*
+____
+
+_Solusi yang dipilih dan alasannya_
+
+Membuat object Tap Area dan Game Manager juga menambahkan script, Supaya
+gold bisa bertambah ketika player menekan Coin dan akan bertambah jug
+ajika player tidak menekan Coin tetapi Gold bertambah tidak sebanyak
+ketika player menekan Coin.
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Fitur B – Menambahkan Resource Yang Terdiri Dari Beberapa Achivement_*
+____
+
+_Penjelasan fitur dan problem yang dihadapi, dan solusinya_
+
+Pada Gameplay, harus ada beberapa resource yang terdiri dari beberapa
+achivement, membuat beberapa achivement dan setiap player membuka
+achivement tersebut player akan naik level
+
+[arabic]
+. {blank}
++
+____
+*Solution 1 – Membuat Prefabs ResourceUI dan Membuat Resource
+Controller*
+____
+
+Membuat prefabs Resource yang terdiri dari button yang dimana jika
+player memenuhi kriteria dari gold untuk membuka resource tersebut
+player akan naik level dan membuka resource yang lain.Menambahkan Script
+ResourceController.cs pada prefab ResourceUI
+
+[arabic, start=2]
+. {blank}
++
+____
+*Solution 2 – Membuat Archivement Pop Up*
+____
+
+Membuat game object Archivement PopUp dan menambahkan script Achivement.
+Object ini dibuat untuk memberi info pada player bahwa player sudah
+membuka achievement. Dan menambahkan Script AchivementController.CS
+untuk menabahkan beberapa list achievement.
+
+[arabic, start=3]
+. {blank}
++
+____
+*Selected Implementation*
+____
+
+_Solusi yang dipilih dan alasannya_
+
+Membuat Prefabs ResourceUI dan game object Achivement PopUp juga
+menambahkan Script ResourceController.CS dan AchivementController.cs.
+Supaya player bisa Levelup dengan menekan Button ResourceUI setiap
+player sudah memenuhi kriteria Gold untuk membuka achievement tersebut
+dan akan mengeluarkan PopUp berupa archivement yang sudah terbuka
+sehingga player bisa melihat info dari level tersebut
+
+[arabic, start=3]
+. *_Fitur C – Membuat Fiture Load And Save_*
+
+Pada Gameplay, Setiap player menutup aplikasi gamenya maka gameplay akan
+ter save secara otomatis dan jika player membuka gamenya kembali maka
+player akan melanjutkan gameplay yang ter save.
+
+[arabic]
+. {blank}
++
+____
+*Solution 1 –Membuat Fiture Load And Save Local*
+____
+
+Membuat Script UserProgressData.cs, UserDataManager.cs dan
+LoadingController.cs. dan menambahkan beberapa script kedalam Script
+GameManager dan ResourceController supaya progress yang kita mainkan
+akan tersimpan kedalam penyimpanan local device player dan juga membuat
+scene baru dan menambahkan Game Object Loading dan masukan Script
+LoadingController.cs kedalam object tersebut.
+
+[arabic, start=2]
+. {blank}
++
+____
+*Solution 2 – Membuat Fiture Load And Save Cloud*
+____
+
+Membuat project baru dalam Firebase dan memasukan script json.js yang
+tersedia saat membuat project di fire base dan masukan kedalam folder
+asser pada project unity, lalu download firebase unity sdknya dan
+masukan package FirebaseAnalitycs dan FirebaseStorage. Dan menambahkan
+Scriptuntuk fungsi upload di beberapa script dan membuat script
+AnalyticManager.cs.
+
+[arabic, start=3]
+. {blank}
++
+____
+*Selected Implementation*
+____
+
+Membuat fiture Load And Save Local Dan Cloud,Supaya player bisa memilih
+mau menyimpan progress gamenya di local save atau di cloud save, dan
+juga bisa di jadikan cadangan penyimpanan apabila terjadi corup di local
+save maka bisa load di cloud.
+
+[arabic, start=4]
+. *Technical Design*
+[arabic]
+.. {blank}
++
+____
+*_Class Diagram_*
+____
+
+Class Diagram yang digunakan untuk Incremental Game ini adalah :
+
+[Class Diagram](https://photos.app.goo.gl/KNRfij1kYtyzZJPN8)
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Activity Diagram_*
+____
+
+Activity Diagram unutk Incremental Game ini seperti berikut :
+
+[Activity Diagram](https://photos.app.goo.gl/poc6CfJxxm778WDk9)
+
+[arabic, start=5]
+. {blank}
++
+____
+*Administrative Data*
+____
+[arabic]
+.. {blank}
++
+____
+*_Server_*
+____
+
+[cols=",,",]
+|===
+|Item |Value |Note
+|Host IP |- |
+|Domain name |com.dilo.incrementalgame |
+|Username |Arvand.rizki01@gmail.com |
+|Password |- |
+|===
+
+[arabic, start=2]
+. {blank}
++
+____
+*_Database_*
+____
+
+[cols=",,",]
+|===
+|Item |Value |Note
+|Host IP |- |
+|Domain name |com.dilo.incrementalgame |
+|Server username |arvand.rizki01@gmail.com |
+|Sserver password |- |
+|DB username |- |
+|DB password |- |
+|===
+
+[arabic, start=3]
+. {blank}
++
+____
+*_Other_*
+____
+
+[cols=",,",]
+|===
+|Item |Value |Note
+|Google store account |[.underline]#-# |
+|Apple developer id |[.underline]#-# |
+|Username |- |
+|Password |- |
+|===
+
+[arabic, start=6]
+. *Other Notes*
+
+_Notes lain yang perlu dicatat dalam project yang ada._
+
+Dibuat dengan unity versi 2018.3.3f1 dan menggunakan firbase_unity_sdk
+versi 8.3.0
